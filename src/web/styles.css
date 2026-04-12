@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Tamil:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #FAFBFD;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #1E40AF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #D4AF37;
+  --secondary-foreground: #0F172A;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --accent: rgba(30,64,175,0.06);
+  --accent-foreground: #1E40AF;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #E2E8F0;
+  --input: #F1F5F9;
+  --ring: #1E40AF;
+}
+
+/* ─── Base ─────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #FAFBFD;
+    color: #0F172A;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ─── Utilities ─────────────────────────────────────────── */
+@layer utilities {
+  .font-display { font-family: 'Poppins', sans-serif; }
+  .font-body    { font-family: 'DM Sans', sans-serif; }
+  .font-tamil   { font-family: 'Noto Sans Tamil', 'DM Sans', sans-serif; }
+
+  /* Glass — light variant */
+  .glass {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(226,232,240,0.8);
+  }
+  .glass-strong {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border: 1px solid #E2E8F0;
+  }
+
+  /* Glows */
+  .gold-glow   { box-shadow: 0 0 28px rgba(212,175,55,0.25), 0 0 56px rgba(212,175,55,0.08); }
+  .blue-glow   { box-shadow: 0 0 28px rgba(30,64,175,0.25), 0 0 56px rgba(30,64,175,0.08); }
+  .card-glow   { box-shadow: 0 8px 40px rgba(15,23,42,0.08), 0 0 0 1px rgba(226,232,240,0.6); }
+  .card-hover-glow { box-shadow: 0 12px 48px rgba(30,64,175,0.12), 0 0 0 1px rgba(30,64,175,0.15); }
+
+  /* Text gradients */
+  .gold-text {
+    background: linear-gradient(135deg, #D4AF37 0%, #F5D062 50%, #D4AF37 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 35%, #D4AF37 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .blue-text {
+    background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* 3D card perspective */
+  .perspective-card {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    transition: transform 0.15s ease-out;
+    will-change: transform;
+  }
+
+  /* Animated conic border for Pro card */
+  .pro-border {
+    position: relative;
+  }
+  .pro-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      #1E40AF 60deg,
+      #3B82F6 90deg,
+      #D4AF37 120deg,
+      transparent 180deg,
+      transparent 360deg
+    );
+    animation: spin-border 4s linear infinite;
+    z-index: -1;
+  }
+  .pro-border::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: calc(inherit - 2px);
+    background: #FFFFFF;
+    z-index: -1;
+  }
+
+  @keyframes spin-border {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Marquee */
+  @keyframes marquee-left {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    animation: marquee-left 28s linear infinite;
+    white-space: nowrap;
+    display: flex;
+    width: max-content;
+  }
+  .animate-marquee:hover { animation-play-state: paused; }
+
+  /* Scan line */
+  @keyframes scanLine {
+    0%   { top: 8px; opacity: 1; }
+    48%  { top: calc(100% - 8px); opacity: 1; }
+    50%  { opacity: 0; }
+    52%  { top: 8px; opacity: 0; }
+    54%  { opacity: 1; }
+    100% { top: 8px; opacity: 1; }
+  }
+
+  /* Beam pulse */
+  @keyframes beam-pulse {
+    0%, 100% { opacity: 0.4; transform: scaleX(1); }
+    50%       { opacity: 0.8; transform: scaleX(1.05); }
+  }
+
+  /* Float */
+  @keyframes float-y {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-12px); }
+  }
+
+  /* Shimmer */
+  @keyframes shimmer {
+    0%   { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+
+  /* Star twinkle */
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50%       { opacity: 1; }
+  }
+
+  /* Cursor glow */
+  .cursor-glow {
+    pointer-events: none;
+    position: fixed;
+    z-index: 9998;
+    border-radius: 50%;
+    mix-blend-mode: multiply;
+    transition: opacity 0.3s ease;
+  }
+}
